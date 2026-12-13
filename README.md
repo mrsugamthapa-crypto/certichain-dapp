@@ -161,3 +161,60 @@ Runs all **13 automated unit & integration tests** covering `AccessControl`, iss
 | **Member 4** | Frontend & Web3 Engineer 1 | `Navbar.tsx`, `IssuePanel.tsx`, `GovernancePanel.tsx`, & `TransactionBanner.tsx` UX |
 | **Member 5** | Frontend & Web3 Engineer 2 | `VerifyPanel.tsx`, `PortfolioPanel.tsx`, `EventAuditFeed.tsx`, & `hash.ts` |
 | **Member 6** | Architecture & Docs Lead | `/api/ipfs/route.ts` off-chain storage, `README.md`, Vercel deploy, & 10-min Pitch Deck |
+
+
+
+
+⸻
+
+8. Developer Troubleshooting Guide
+
+Common Issues and Solutions
+
+1. Dependency Installation Problems
+
+* Ensure Node.js v18 or later and npm are installed.
+* Run npm run install:all from the repository root.
+* If installation fails, check the npm error output before retrying.
+
+2. Smart Contract Compilation or Test Failures
+
+* Run npm test from the repository root.
+* Make sure all dependencies have been installed.
+* Check the Solidity compiler version and Hardhat configuration if compilation fails.
+
+3. Local Blockchain Connection Issues
+
+* Start the local Hardhat network using npm run chain.
+* Keep the blockchain terminal running while using the application.
+* Confirm that the frontend is configured to use the Localhost Hardhat network (Chain ID: 31337).
+
+4. Missing or Incorrect Contract Address
+
+* Run the local deployment and demo seeding command: npm --prefix packages/contracts run seed:local.
+* For Sepolia, run npm run deploy:sepolia.
+* Verify that the deployed contract address matches the frontend configuration.
+
+5. IPFS Upload Problems
+
+* Check that the Pinata JWT is configured correctly when using live IPFS pinning.
+* Verify that the /api/ipfs endpoint is configured and accessible.
+* Check the browser console and server logs for API errors.
+
+6. Wallet and Network Issues
+
+* Ensure MetaMask or another injected EVM wallet is installed.
+* Connect the wallet to the correct network.
+* For local development, select Localhost Hardhat (31337).
+* For testnet usage, select Ethereum Sepolia (11155111).
+
+Getting More Information
+
+If an issue persists:
+
+* Check the terminal output for build, deployment, and test errors.
+* Inspect the browser developer console for frontend errors.
+* Verify environment variables and contract addresses.
+* Include the error message and steps to reproduce when reporting a bug.
+
+⸻
